@@ -1,0 +1,16 @@
+{
+  "name": "backend-dev",
+  "version": "1.0.0",
+  "description": "for import",
+  "license": "ISC",
+  "author": "Rupessh Pandit",
+  "type": "module",
+  "main": "math.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "express": "^5.2.1",
+    "y": "^0.3.2"
+  }
+}
