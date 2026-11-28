@@ -10,12 +10,12 @@ import Navbar from '../Navbar';
 function ProductPage() {
     return ( 
         <div>
-            <Navbar/>
+            
             <Hero/>
             <LeftSection/>
             <RightSection/>
             <Universe/>
-            <Footer/>
+           
         </div>
      );
 }

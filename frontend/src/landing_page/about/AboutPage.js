@@ -1,15 +1,12 @@
 import React from 'react'
-import Hero from '../home/Hero';
-import Navbar from '../Navbar';
-import Footer from '../Footer';
-
+import Hero from './Hero';
+import Team from './Team';
 
 function AboutPage() {
     return ( 
         <>
-        <Navbar/>
         <Hero/>
-        <Footer/>
+        <Team/>
         </>
      );
 }

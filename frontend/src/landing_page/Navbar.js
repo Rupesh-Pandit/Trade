@@ -1,9 +1,69 @@
-import React from 'react'
+import React from "react";
+import "./Navbar.css";
+import { FaBars } from "react-icons/fa";
+import { Link } from "react-router-dom";
 
 function Navbar() {
-    return (  
-        <h1>Navbar</h1>
-    );
+  return (
+    <nav
+      className="navbar navbar-expand-lg border-bottom fixed-top "
+      style={{ backgroundColor: "white" }}
+    >
+      <div class="container p-2">
+        <Link className="navbar-brand   " to="/" >
+          <img
+            src="media/images/logo.svg"
+            alt="Logo"
+            style={{ width: "30%" }}
+          />
+        </Link>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent"
+          aria-expanded="false"
+          aria-label="Toggle navigation"
+        ></button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <form action="" className="container " role="search">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+              <li class="nav-item">
+                <Link class="nav-link " aria-current="page" to="http://localhost:3000/signup">
+                  SignUp
+                </Link>
+              </li>
+              <li class="nav-item">
+                <Link class="nav-link " to="http://localhost:3000/about">
+                  About
+                </Link>
+              </li>
+              <li class="nav-item">
+                <Link class="nav-link " to="http://localhost:3000/product">
+                  Products
+                </Link>
+              </li>
+              <li className="nav-item">
+                <Link class="nav-link " to="http://localhost:3000/pricing" role="button">
+                  Pricing
+                </Link>
+              </li>
+              <li className="nav-item">
+                <Link class="nav-link " to="http://localhost:3000/support" role="button">
+                  Support
+                </Link>
+              </li>
+              
+              <li className="nav-item d-flex align-items-center nav-link hamburg" >
+                <FaBars size={20} />
+              </li>
+            </ul>
+          </form>
+        </div>
+      </div>
+    </nav>
+  );
 }
 
 export default Navbar;
