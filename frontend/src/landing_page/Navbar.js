@@ -9,13 +9,13 @@ function Navbar() {
       className="navbar navbar-expand-lg border-bottom fixed-top "
       style={{ backgroundColor: "white" }}
     >
-      <div class="container p-2">
+      <div class="container">
         <Link className="navbar-brand   " to="/" >
           <img
             src="media/images/logo.svg"
             alt="Logo"
-            style={{ width: "30%" }}
-          />
+            style={{ width: "22%", marginLeft:"7rem" }}
+           />
         </Link>
         <button
           class="navbar-toggler"
@@ -26,7 +26,7 @@ function Navbar() {
           aria-expanded="false"
           aria-label="Toggle navigation"
         ></button>
-        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <div class="collapse navbar-collapse" id="navbarSupportedContent " style={{marginRight:"4rem"}}>
           <form action="" className="container " role="search">
             <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
               <li class="nav-item">
