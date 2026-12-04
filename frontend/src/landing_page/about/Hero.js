@@ -2,15 +2,15 @@ import React from "react";
 
 function Hero() {
   return (
-    <div className="container mt-5 p-5">
+    <div className="container  p-5">
       <div className="row text-center mb-5 p-5">
-        <h1 className="fs-2">We pioneered the discount broking model in India.</h1>
-        <h1 className="fs-2">Now, we are breaking ground with our technology.</h1>
+        <h4 >We pioneered the discount broking model in India.</h4>
+        <h4>Now, we are breaking ground with our technology.</h4>
       </div>
 
-      <hr className="mt-5 p-5" />
-      <div className="row gx-5 text-muted" >
-        <div className="col  lh-lg font" style={{fontSize:"1.35rem", color:" #424242"}} >
+      <hr className="mt-5 " />
+      <div className="row  text-muted px-5 pt-5" >
+        <div className="col  lh-lg  p-5"  >
           <p >
             We kick-started operations on the 15th of August, 2010 with the goal
             of breaking all barriers that traders and investors face in India in
@@ -30,7 +30,7 @@ function Hero() {
             15% of all Indian retail trading volumes.
           </p>
         </div>
-        <div className="col  lh-lg font" style={{fontSize:"1.35rem", color:" #424242"}}>
+        <div className="col  lh-lg font text-muted p-5" >
           <p>
             In addition, we run a number of popular open online educational and
             community initiatives to empower retail traders and investors.

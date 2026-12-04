@@ -1,0 +1,16 @@
+.linka div{
+    border-bottom: 2px solid rgb(237, 230, 230);
+    padding: 0.7rem;
+}
+
+.linka div a{
+    text-decoration: none;
+    line-height: 1rem;
+    text-align: center;
+    
+}
+
+.linka div a:hover{
+    color: black;
+}
+

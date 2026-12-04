@@ -1,0 +1,26 @@
+.drop{
+    cursor: pointer;
+    height: 3.7rem;
+   
+    border: 2px solid #d9d9d9;;
+    border-radius: 0.2rem;
+  
+    
+   
+}
+.drop i{
+    padding-left: 1rem;
+    padding-right: 2rem;
+}
+ 
+.card ul li a{
+    text-decoration: none;
+    line-height: 2;
+}
+
+
+.drop p{
+    font-weight: 500;
+    font-size: 1.17rem;
+    color: #424242;
+}

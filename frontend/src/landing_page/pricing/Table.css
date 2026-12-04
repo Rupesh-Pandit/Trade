@@ -1,0 +1,23 @@
+.active-tab{
+    border-bottom: 0.1rem solid blue;
+    color: rgb(79, 79, 82);
+}
+table{
+    font-size: 0.9rem;
+    line-height: 1.5rem;
+    border: 1px solid  #c2cdd8 !important;
+    border-collapse: collapse;
+}
+thead{
+    border-bottom: 1px solid #c2cdd8 !important;
+}
+ td{
+    vertical-align: middle;
+    padding: 1.25rem 0.5rem !important;
+    color: #2c3e50 !important;
+    border: none;
+}
+th{
+    color: #2c3e50 !important;
+    padding: 0.8rem;
+}

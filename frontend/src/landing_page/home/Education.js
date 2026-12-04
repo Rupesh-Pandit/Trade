@@ -8,9 +8,9 @@ function Education() {
             <img src="media/images/education.svg"/>
         </div>
         <div className="col-6">
-          <h1 className="fs-2 mb-5">Free and open market education</h1>
+          <h1 className="fs-3 mb-5">Free and open market education</h1>
 
-          <p className="fs-5 mb-4">
+          <p className=" mb-4">
             Varsity, the largest online stock market education book in the world
             covering everything from the basics to advanced trading.
           </p>
@@ -18,17 +18,17 @@ function Education() {
           <a
             href=""
             style={{ textDecoration: "none" }}
-            className="fs-5 mb-5 d-inline-block"
+            className=" mb-5 d-inline-block"
           >
             Versity &nbsp;<i className="fa-solid fa-arrow-right-long"></i>
           </a>
 
-          <p className="fs-5 mb-4">
+          <p className=" mb-4">
             TradingQ&A, the most active trading and investment community in
             India for all your market related queries.
           </p>
 
-          <a href="" style={{ textDecoration: "none" }} className="fs-5">
+          <a href="" style={{ textDecoration: "none" }}>
             TradingQ&A &nbsp;<i className="fa-solid fa-arrow-right-long"></i>
           </a>
         </div>
