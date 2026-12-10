@@ -4,13 +4,24 @@
   "description": "for import",
   "license": "ISC",
   "author": "Rupessh Pandit",
-  "type": "module",
+  "type": "commonjs",
   "main": "math.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "nodemon index.js"
   },
   "dependencies": {
-    "express": "^5.2.1",
+    "body-parser": "^2.4.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "mongodb": "^7.10.0",
+    "mongoose": "^9.13.3",
+    "passport": "^0.7.0",
+    "passport-local": "^1.0.0",
+    "passport-local-mongoose": "^9.2.1",
     "y": "^0.3.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
   }
 }
