@@ -1,16 +1,78 @@
 import React from "react";
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
+import axios from "axios";
+import "./Order.css";
 
 const Orders = () => {
+  const [allOrderPlaced, setAllOrderPlaced] = useState([]);
+
+  const cancelOrder=async(id)=>{
+    try{
+      await axios.delete(`http://localhost:8080/orders/${id}`);
+      setAllOrderPlaced(allOrderPlaced.filter((order)=> order._id !== id));
+      console.log(id);
+    } catch(err){
+      console.log((err));
+    }
+
+  }
+
+useEffect(()=>{
+  axios.get("http://localhost:8080/orderPlaced")
+  .then((res)=>{
+      console.log(res.data);
+      setAllOrderPlaced(res.data);
+  })
+  .catch((err)=>{
+    console.log(err);
+  });
+},[]);
+
+
+
   return (
     <div className="orders">
-      <div className="no-orders">
+      {
+        allOrderPlaced.length===0 ?
+         <div className="no-orders">
         <p>You haven't placed any orders today</p>
 
         <Link to={"/"} className="btn">
           Get started
         </Link>
-      </div>
+      </div> 
+      :
+      <table className="Allorder-table">
+        <caption>Orders ({allOrderPlaced.length})</caption>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Qty</th>
+            <th>Price</th>
+            <th >Mode</th>
+            <th>Cancel Order</th>
+          </tr>
+        </thead>
+
+        <tbody>
+         {allOrderPlaced.map((order, index)=>(
+          <tr key={index} className="tableRow">
+            <td>{order.name}</td>
+            <td>{order.qty}</td>
+            <td>{order.price}</td>
+            <td style={{color:order.mode === "BUY"?"green":"red"}}>{order.mode}</td>
+            <td>
+              <button className="cancel-btn" onClick={()=>cancelOrder(order._id)}>Cancel</button>
+              </td>
+          </tr>
+         ))}
+        </tbody>
+      </table>
+      }
+
+
+     
     </div>
   );
 };

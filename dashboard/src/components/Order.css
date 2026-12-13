@@ -1,0 +1,41 @@
+.Allorder-table {
+    width: 80%;
+    margin: 0 auto;
+}
+
+.Allorder-table caption{
+    text-align: left;
+    font-size: 1.3rem;
+    font-weight: 300;
+    color: rgb(71, 71, 71);
+    margin-bottom: 2%;
+}
+
+.Allorder-table th {
+    border-bottom: 1px solid rgb(211, 211, 211);
+    border-top: 1px solid rgb(211, 211, 211);
+    text-align: center;
+    padding: 15px 10px;
+    color: rgb(145, 145, 145);
+    font-weight: 300;
+    font-size: 0.8rem;
+}
+
+.Allorder-table tr td {
+    text-align: center;
+    padding: 0.6rem 0.6rem;
+    
+    font-weight: 400;
+    font-size: 0.9rem;
+    color: rgb(73, 73, 73);
+    border-bottom: 1px solid rgb(211, 211, 211);
+}
+
+.cancel-btn{
+    cursor: pointer;
+    background-color: red;
+    border-radius: 0.5rem;
+    border:none;
+    padding: 0.5rem 0.8rem;
+    color: rgb(255, 243, 243);;
+}

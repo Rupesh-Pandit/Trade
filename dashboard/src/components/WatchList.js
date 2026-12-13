@@ -1,8 +1,9 @@
-import React, { useState } from "react";
+import React, { useState, useContext } from "react";
 import { Tooltip, Grow } from "@mui/material";
 import { BarChartOutlined, KeyboardArrowDown, KeyboardArrowUp, MoreHoriz } from "@mui/icons-material";
 
 import { watchlist } from "../data/data.js";
+import GeneralContext from "./GeneralContext.js";
 
 const WatchList = () => {
   return (
@@ -20,7 +21,7 @@ const WatchList = () => {
 
       <ul className="list">
         {watchlist.map((stock, index) => (
-          <WatchListItem stock={stock} key={index} />
+          <WatchListItem stock={stock} key={index} index={index}/>
         ))}
       </ul>
     </div>
@@ -29,7 +30,7 @@ const WatchList = () => {
 
 export default WatchList;
 
-const WatchListItem = ({ stock, index }) => {
+const WatchListItem = ({ stock, index}) => {
   const [showWatchlistActions, setShowWatchlistActions] = useState(false);
 
   const handleMouseEnter = (e) => {
@@ -56,12 +57,24 @@ const WatchListItem = ({ stock, index }) => {
           <span className="price">{stock.price}</span>
         </div>
       </div>
-      {showWatchlistActions && <WatchListActions index={index}/>}
+      {showWatchlistActions && <WatchListActions stock={stock} index={index} />}
     </li>
   );
 };
 
-const WatchListActions = ({ index }) => {
+
+const WatchListActions = ({ stock , index}) => {
+  console.log("WatchList value")
+  const generalContext = useContext(GeneralContext);
+
+  const handleBuyClick = ()=>{
+     generalContext.openBuyWindow(stock);
+  };
+
+  const handleSellClick =()=>{
+    generalContext.openSellWindow(stock);
+  }
+  
   return (
 
     <span className="actions " key={index}>
@@ -70,7 +83,7 @@ const WatchListActions = ({ index }) => {
         placement="top" 
         arrow 
         TransitionComponent={Grow}>
-        <button className="buy">Buy</button>
+        <button className="buy" onClick={handleBuyClick}>Buy</button>
       </Tooltip>
 
       <Tooltip 
@@ -78,7 +91,7 @@ const WatchListActions = ({ index }) => {
         placement="top" 
         arrow 
         TransitionComponent={Grow}>
-        <button className="sell ">Sell</button>
+        <button className="sell " onClick={handleSellClick}>Sell</button>
       </Tooltip>
       
       <Tooltip 
