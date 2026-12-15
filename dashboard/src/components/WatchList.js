@@ -1,11 +1,24 @@
-import React, { useState, useContext } from "react";
+import React, { useState, useContext, useEffect } from "react";
 import { Tooltip, Grow } from "@mui/material";
 import { BarChartOutlined, KeyboardArrowDown, KeyboardArrowUp, MoreHoriz } from "@mui/icons-material";
 
-import { watchlist } from "../data/data.js";
 import GeneralContext from "./GeneralContext.js";
+import axios from "axios";
 
 const WatchList = () => {
+  const [watchList, setWatchList] = useState([]);
+
+  useEffect(()=>{
+    axios.get("http://localhost:8080/watchList")
+    .then((res)=>{
+      setWatchList(res.data);
+      console.log(res.data);
+    })
+    .catch((err)=>{
+      console.log(err);
+    });
+  },[])
+
   return (
     <div className="watchlist-container">
       <div className="search-container">
@@ -16,11 +29,11 @@ const WatchList = () => {
           placeholder="Search eg:infy, bse, nifty fut weekly, gold mcx"
           className="search"
         />
-        <span className="counts"> {watchlist.length} / 50</span>
+        <span className="counts"> {watchList.length} / 50</span>
       </div>
 
       <ul className="list">
-        {watchlist.map((stock, index) => (
+        {watchList.map((stock, index) => (
           <WatchListItem stock={stock} key={index} index={index}/>
         ))}
       </ul>

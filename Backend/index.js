@@ -1,5 +1,6 @@
 require("dotenv").config();
 
+
 const cors = require("cors");
 const express = require("express");
 const mongoose = require("mongoose");
@@ -7,7 +8,12 @@ const bodyParser = require("body-parser");
 
 const { HoldingModel } = require("./models/HoldingModel");
 const { PositionModel } = require("./models/PositionModel");
+const {watchListModel} = require("./models/WatchListModel");
 const { OrderModel } = require("./models/OrderModel");
+const data = require("../dashboard/src/data/data.js");
+
+
+
 
 const app = express();
 app.use(cors());
@@ -30,30 +36,8 @@ app.get("/allPositions", async (req, res) => {
 
 app.post("/buyOrder", async (req, res) => {
   console.log(req.body);
-  const existingHolding = await HoldingModel.findOne({
-    name: req.body.name,
-  });
-
-
-  if (existingHolding) {
-    existingHolding.qty += Number(req.body.qty);
-
-    await existingHolding.save();
-
-    const newOrder = new OrderModel({
-      name: req.body.name,
-      qty: req.body.qty,
-      price: req.body.Buyprice,
-      mode: req.body.mode,
-      holdingId: existingHolding._id,
-    });
-
-    await newOrder.save();
-  } else {
-    const day = (
-      ((req.body.Buyprice - req.body.price) / req.body.price) *
-      100
-    ).toFixed(2);
+  
+    const day = (((req.body.Buyprice - req.body.price) / req.body.price) *100).toFixed(2);
     const avg = req.body.Buyprice;
 
     let newHolding = new HoldingModel({
@@ -76,8 +60,7 @@ app.post("/buyOrder", async (req, res) => {
 
     await newHolding.save();
     await newOrder.save();
-  }
-
+  
   res.send("order saved");
 });
 
@@ -149,6 +132,36 @@ app.delete("/orders/:id", async (req, res) => {
   res.send("order cancelled");
 });
 
+
+app.get("/watchList", async(req, res)=>{
+  const allWatchList = await watchListModel.find({});
+  res.json(allWatchList);
+});
+
+// for edit form fist load data to frontend requested form the frontend
+app.get("/order/:id", async(req, res)=>{
+   const orderData =await OrderModel.findById(req.params.id);
+   res.send(orderData);
+});
+
+app.put("/order/:id", async(req, res)=>{
+  try{
+  const updatedOrder = await OrderModel.findByIdAndUpdate(
+    req.params.id,
+    {
+      name:req.body.name,
+      qty:req.body.qty,
+      price:req.body.price,
+      mode:req.body.mode,
+    }, 
+    {new:true}
+  );
+  res.send(updatedOrder);
+} catch(err){
+  console.log(err);
+  res.status(500).send("Error Updating the order");
+}
+});
 mongoose
   .connect(MONGO_URL)
   .then(() => {

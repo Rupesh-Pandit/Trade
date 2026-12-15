@@ -753,7 +753,9 @@ hr {
   font-size: 0.8rem;
   border: 0.7px solid #ff5722;
 }
-
+.sell:hover{
+  background-color:#ed3e08 ;
+}
 .action {
   background-color: #fff;
   border: 0.7px solid #9b9b9b;

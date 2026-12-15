@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import axios from "axios";
 import "./Order.css";
 
+
 const Orders = () => {
   const [allOrderPlaced, setAllOrderPlaced] = useState([]);
 
@@ -52,6 +53,7 @@ useEffect(()=>{
             <th>Price</th>
             <th >Mode</th>
             <th>Cancel Order</th>
+            <th>Edit</th>
           </tr>
         </thead>
 
@@ -63,7 +65,13 @@ useEffect(()=>{
             <td>{order.price}</td>
             <td style={{color:order.mode === "BUY"?"green":"red"}}>{order.mode}</td>
             <td>
-              <button className="cancel-btn" onClick={()=>cancelOrder(order._id)}>Cancel</button>
+             
+             <button className="cancel-btn" onClick={()=>cancelOrder(order._id)}>Cancel</button>
+              </td>
+            <td>
+              <Link to={`/edit/${order._id}`} >
+              <button >Edit</button>
+              </Link>
               </td>
           </tr>
          ))}
