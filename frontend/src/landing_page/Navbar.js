@@ -10,12 +10,12 @@ function Navbar() {
       style={{ backgroundColor: "white" }}
     >
       <div class="container">
-        <Link className="navbar-brand   " to="/" >
+        <Link className="navbar-brand   " to="/">
           <img
             src="media/images/logo.svg"
             alt="Logo"
-            style={{ width: "22%", marginLeft:"7rem" }}
-           />
+            style={{ width: "22%", marginLeft: "7rem" }}
+          />
         </Link>
         <button
           class="navbar-toggler"
@@ -26,11 +26,19 @@ function Navbar() {
           aria-expanded="false"
           aria-label="Toggle navigation"
         ></button>
-        <div class="collapse navbar-collapse" id="navbarSupportedContent " style={{marginRight:"4rem"}}>
+        <div
+          class="collapse navbar-collapse"
+          id="navbarSupportedContent "
+          style={{ marginRight: "4rem" }}
+        >
           <form action="" className="container " role="search">
             <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
               <li class="nav-item">
-                <Link class="nav-link " aria-current="page" to="http://localhost:3000/signup">
+                <Link
+                  class="nav-link "
+                  aria-current="page"
+                  to="http://localhost:3000/signup"
+                >
                   SignUp
                 </Link>
               </li>
@@ -45,18 +53,28 @@ function Navbar() {
                 </Link>
               </li>
               <li className="nav-item">
-                <Link class="nav-link " to="http://localhost:3000/pricing" role="button">
+                <Link
+                  class="nav-link "
+                  to="http://localhost:3000/pricing"
+                  role="button"
+                >
                   Pricing
                 </Link>
               </li>
               <li className="nav-item">
-                <Link class="nav-link " to="http://localhost:3000/support" role="button">
+                <Link
+                  class="nav-link "
+                  to="http://localhost:3000/support"
+                  role="button"
+                >
                   Support
                 </Link>
               </li>
-              
-              <li className="nav-item d-flex align-items-center nav-link hamburg" >
-                <FaBars size={20} />
+
+              <li className="nav-item ">
+                <Link className="nav-link" to="http://localhost:3000/login">
+                  <FaBars size={20} />
+                </Link>
               </li>
             </ul>
           </form>

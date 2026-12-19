@@ -11,19 +11,24 @@ const { HoldingModel } = require("./models/HoldingModel");
 const { PositionModel } = require("./models/PositionModel");
 const {watchListModel} = require("./models/WatchListModel");
 const { OrderModel } = require("./models/OrderModel");
-const data = require("../dashboard/src/data/data.js");
 const AuthRoute = require("./Route/AuthRoute.js");
 
 
 
 
 const app = express();
-app.use(cors());
+app.use(cors({
+  origin:["http://localhost:3000","http://localhost:3001"],
+  credentials:true,
+}));
 app.use(bodyParser.json());
 app.use(cookieParser());
 
 const PORT = process.env.PORT || 8080;
 const MONGO_URL = process.env.MONGO_URL;
+
+
+
 
 //for signUp
 app.use("/api/auth", AuthRoute);

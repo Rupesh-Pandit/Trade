@@ -5,6 +5,7 @@ const bcrypt = require("bcryptjs");
 
 module.exports.Signup = async (req, res, next) => {
   try {
+    console.log(req.body);
     const { email, password, username, createdAt } = req.body;
     const existingUser = await User.findOne({ email });
 
