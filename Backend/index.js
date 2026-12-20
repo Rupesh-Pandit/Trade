@@ -5,12 +5,14 @@ const cors = require("cors");
 const express = require("express");
 const mongoose = require("mongoose");
 const bodyParser = require("body-parser");
+const cookieParser = require("cookie-parser");
 
 const { HoldingModel } = require("./models/HoldingModel");
 const { PositionModel } = require("./models/PositionModel");
 const {watchListModel} = require("./models/WatchListModel");
 const { OrderModel } = require("./models/OrderModel");
 const data = require("../dashboard/src/data/data.js");
+const AuthRoute = require("./Route/AuthRoute.js");
 
 
 
@@ -18,9 +20,17 @@ const data = require("../dashboard/src/data/data.js");
 const app = express();
 app.use(cors());
 app.use(bodyParser.json());
+app.use(cookieParser());
 
 const PORT = process.env.PORT || 8080;
 const MONGO_URL = process.env.MONGO_URL;
+
+//for signUp
+app.use("/api/auth", AuthRoute);
+
+app.get("/test", (req, res)=>{
+  res.send("Backend is working");
+});
 
 // getting holding data from mongodb Atlas
 app.get("/allHoldings", async (req, res) => {
