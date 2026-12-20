@@ -2,6 +2,7 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import './index.css';
+import EditOrder from './components/EditOrder';
 
 import '@fortawesome/fontawesome-free/css/all.min.css';
 
@@ -13,6 +14,7 @@ root.render(
   <BrowserRouter>
     <Routes>
       <Route path="/*" element={<Home/>}/>
+      <Route path="/edit/:id" element ={<EditOrder/>}/>
     </Routes>
   </BrowserRouter>
 );

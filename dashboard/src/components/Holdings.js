@@ -1,10 +1,41 @@
-import React from "react";
-import {holdings} from "../data/data.js";
+import React, {useState, useEffect} from "react";
+import axios from 'axios';
+
+
 
 const Holdings = () => {
+const [allHoldings, setAllHolding] = useState([]);
+
+useEffect(()=>{
+  axios.get("http://localhost:8080/allHoldings")
+        .then((res)=>{
+          console.log(res.data);
+          setAllHolding(res.data);
+        })
+        .catch((err)=>{
+          console.log(err);
+        });
+}, []);
+
+
+const totalCurrVal = allHoldings.reduce((sum, stock)=> sum +stock.price *stock.qty, 0);
+
+const totalInvestment = allHoldings.reduce(
+  (sum, stock) => sum +stock.avg *stock.qty,0
+);
+const totalInvst = totalInvestment.toFixed(2);
+const [totalInvstDexc, totalInvstFra] = totalInvst.split(".")
+
+const totalPnL = totalCurrVal- totalInvestment;
+const formattedValue = totalCurrVal.toFixed(2);
+
+const pnlPercent = (totalPnL/totalInvestment) *100;
+
+const [wholePart, decimalPart]= formattedValue.split(".");
+
   return (
     <>
-      <h3 className="title">Holdings ({holdings.length})</h3>
+      <h3 className="title">Holdings ({allHoldings.length})</h3>
 
       <div className="order-table">
         <table>
@@ -20,8 +51,11 @@ const Holdings = () => {
             <th>Day chg.</th>
           </tr>
           </thead>
-          {holdings.map((stock, index) =>{
+          <tbody>
+          {allHoldings.map((stock, index) =>{
+            
             const currValue = stock.price *stock.qty;
+           
             const isProfit = currValue -stock.avg * stock.qty >=0.0;
             const profitClass = isProfit ?"profit":"loss";
             const dayClass = stock.isLoss ?"loss":"profit";
@@ -41,7 +75,7 @@ const Holdings = () => {
             </tr>
             );
           })}
-          <tbody>
+         
             
           </tbody>
 
@@ -51,18 +85,18 @@ const Holdings = () => {
       <div className="row">
         <div className="col">
           <h5>
-            29,875.<span>55</span>{" "}
+            {totalInvstDexc}.<span>{totalInvstFra}</span>{" "}
           </h5>
           <p>Total investment</p>
         </div>
         <div className="col">
           <h5>
-            31,428.<span>95</span>{" "}
+            {wholePart}.<span>{decimalPart}</span>{" "}
           </h5>
           <p>Current value</p>
         </div>
         <div className="col">
-          <h5>1,553.40 (+5.20%)</h5>
+        <h5>{totalPnL.toFixed(2)} ({pnlPercent.toFixed(2)}%)</h5>
           <p>P&L</p>
         </div>
       </div>
