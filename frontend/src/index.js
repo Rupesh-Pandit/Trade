@@ -16,12 +16,14 @@ import Navbar from './landing_page/Navbar';
 import Footer from './landing_page/Footer';
 import NotFound from './landing_page/NotFound';
 import Login from './landing_page/login/Login';
+import App from './App';
 
 
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <BrowserRouter>
+  <App/>
   <Navbar/>
       <Routes>
        <Route path='/' element={<HomePage/>}/>

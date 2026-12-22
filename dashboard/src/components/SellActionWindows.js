@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import GeneralContext from "./GeneralContext";
 import "./BuyActionWindow.css";
 import Draggable from "react-draggable";
-import axios from 'axios'
+import axios from "axios";
 
 const SellActionWindows = ({ stock }) => {
   const nodeRef = useRef(null);
@@ -12,52 +12,62 @@ const SellActionWindows = ({ stock }) => {
   const [stockQty, setStockQty] = useState(1);
   const [stockPrice, setStockPrice] = useState(0.0);
 
-
-  const handleSellClick = () => {
-    console.log(stock);
-    
-    axios.post("http://localhost:8080/sellOrder", {
-    name: stock.name,
-    qty: stockQty,
-    Sellprice: stockPrice,
-    mode: "SELL",
-    price:stock.price,
-    net:stock.percent,
-    isLoss:stock.isLoss
-    });
+  const handleSellClick =async () => {
    
+    try{
+    const response = await axios.post(
+      "http://localhost:8080/sellOrder",
+      {
+        name: stock.name,
+        qty: stockQty,
+        Sellprice: stockPrice,
+        mode: "SELL",
+        price: stock.price,
+        net: stock.percent,
+        isLoss: stock.isLoss,
+      },
+      { withCredentials: true },
+    );
+    alert(response.data.message);
 
     generalContext.closeSellWindow();
+  } catch(err){
+    alert(
+      err.response?.data?.message || 
+      "Something went wrong"
+    )
+  }
   };
-
+    
   const handleCancelClick = () => {
     generalContext.closeSellWindow();
+    
   };
 
   return (
     <Draggable nodeRef={nodeRef}>
-      <div className="containerClass " id="buy-window" ref={nodeRef}>
+      <div className="containerClass" id="buy-window" ref={nodeRef}>
         <div className="">
           <div className="inputs">
-            <fieldset>
+            <fieldset className="fieldset">
               <legend>Qty.</legend>
-              <input 
-              type="number"
-              name="qty" 
-              id="qty" 
-              onChange={(e)=>setStockQty(e.target.value)}
-              value={stockQty}
+              <input
+                type="number"
+                name="qty"
+                id="qty"
+                onChange={(e) => setStockQty(e.target.value)}
+                value={stockQty}
               />
             </fieldset>
 
-            <fieldset>
+            <fieldset className="fieldset">
               <legend>Price</legend>
-              <input 
-              type="number"
-              name="price" 
-              step="0.05" 
-              onChange={(e)=> setStockPrice(e.target.value)}
-              value={stockPrice}
+              <input
+                type="number"
+                name="price"
+                step="0.05"
+                onChange={(e) => setStockPrice(e.target.value)}
+                value={stockPrice}
               />
             </fieldset>
           </div>
