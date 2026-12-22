@@ -2,6 +2,7 @@ const User = require("../schemas/UserSchema.js");
 const { createSecretToken } = require("../utils/SecretToken.js");
 require("dotenv").config();
 const bcrypt = require("bcryptjs");
+const {verifyToken} = require("../Middleware/AuthMiddleware.js");
 
 module.exports.Signup = async (req, res, next) => {
   try {

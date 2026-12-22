@@ -1,4 +1,5 @@
-.containerClass{
+#buy-window{
+    width: 30%;
     position: fixed;
     left: 30%;
     background-color: whitesmoke;
@@ -6,26 +7,28 @@
     flex-direction: column;
     border: 0.3rem solid rgb(192, 183, 183);
     border-radius: 1rem;
-  
     padding: 1rem;
     justify-content: center;
 }
-.inputs{
+#buy-window .inputs{
     display: flex;
    margin-bottom: 2rem;
    justify-content: space-between;
-
+   
 }
 
-.inputs fieldset input{
+#buy-window .inputs .fieldset input{
     border: none;
     outline: none;
     background-color: whitesmoke;
+    width: 100%;
+    box-sizing: border-box;
+    
 }
-.buttons{
+#buy-window .buttons{
     display: flex;
     justify-content: space-between;
 }
-.buttons div a:hover{
+#buy-window .buttons div a:hover{
     background-color: rgb(163, 160, 156);
 }

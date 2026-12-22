@@ -10,9 +10,8 @@ const Orders = () => {
 
   const cancelOrder=async(id)=>{
     try{
-      await axios.delete(`http://localhost:8080/orders/${id}`);
+      await axios.delete(`http://localhost:8080/orders/${id}`, {withCredentials:true});
       setAllOrderPlaced(allOrderPlaced.filter((order)=> order._id !== id));
-      console.log(id);
     } catch(err){
       console.log((err));
     }
@@ -20,7 +19,7 @@ const Orders = () => {
   }
 
 useEffect(()=>{
-  axios.get("http://localhost:8080/orderPlaced")
+  axios.get("http://localhost:8080/orderPlaced",{withCredentials:true})
   .then((res)=>{
       console.log(res.data);
       setAllOrderPlaced(res.data);

@@ -8,6 +8,11 @@ const OrdersSchema = new Schema({
     holdingId:{
         type:Schema.Types.ObjectId,
         ref:"Holding",
+    },
+    userId:{
+        type:Schema.Types.ObjectId,
+        ref:"User",
+        required:true,
     }
 });
 

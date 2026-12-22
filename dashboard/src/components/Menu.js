@@ -1,18 +1,28 @@
 import React, { useState } from "react";
 import Apps from "./Apps";
+import axios from 'axios';
 
 import { Link } from "react-router-dom";
 
 const Menu = () => {
   const [selectedMenu, setSelectedMenu] = useState(0);
-  const [isProfileDropdownOpen, setIsProfileDropdownOpen] = useState(false);
+ 
 
   const handleMenuClick = (index) => {
     setSelectedMenu(index);
   };
 
-  const handleProfileClick = () => {
-    isProfileDropdownOpen(!isProfileDropdownOpen);
+  const handlLogOUt = async() => {
+    try{
+      await axios.post(
+        "http://localhost:8080/api/auth/logout",
+        {},
+        {withCredentials:true},
+      );
+      window.location.replace("http://localhost:3000/login");
+    } catch(err){
+      console.log("logout faild", err);
+    }
   };
 
   const menuClass = "menu";
@@ -95,11 +105,9 @@ const Menu = () => {
           </li>
         </ul>
         <hr />
-        <div className="profile" onClick={handleProfileClick}>
-          <div className="avatar" >
-            ZU
-          </div>
-          <p className="username">USERID</p>
+        <div className="profile" onClick={handlLogOUt}>
+          
+          <p className="username">LogOut</p>
         </div>
       </div>
     </div>
