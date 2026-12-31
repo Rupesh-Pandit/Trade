@@ -32,3 +32,17 @@
 #buy-window .buttons div a:hover{
     background-color: rgb(163, 160, 156);
 }
+
+/* Highlight invalid input */
+#buy-window input.input-error {
+  border: 1px solid #dc3545;
+  outline: none;
+}
+
+/* Display validation message */
+#buy-window .error-message {
+  color: #dc3545;
+  font-size: 12px;
+  margin-top: 5px;
+  margin-bottom: 0;
+}

@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import axios from "axios";
+import validateForm from "./ValidateForm";
 
 function Signup() {
   const [formData, setFormData] = useState({
@@ -8,6 +9,7 @@ function Signup() {
     password: "",
   });
 
+  const [errors, setErrors] = useState({});
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -16,10 +18,23 @@ function Signup() {
       ...formData,
       [e.target.name]: e.target.value,
     });
+
+    setErrors({
+      ...errors,
+      [e.target.name]: "",
+    });
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    const validationErrors = validateForm(formData);
+
+    setErrors(validationErrors);
+
+    if (Object.keys(validationErrors).length > 0) {
+      return;
+    }
     setLoading(true);
     setMessage("");
 
@@ -35,7 +50,7 @@ function Signup() {
       const data = await response.data;
       setMessage(data.message);
 
-      if (response.status === 200 || response.status == 201) {
+      if (response.status === 200 || response.status === 201) {
         console.log("Signup successfully:", data.user);
         setFormData({
           username: "",
@@ -56,20 +71,20 @@ function Signup() {
     <div className="container p-5 " style={{ width: "40%" }}>
       <div className="">
         <h3 className="mb-4">You can SignUp form here!</h3>
-        <form>
+        <form onSubmit={handleSubmit} noValidate>
           <div class="mb-3">
             <label htmlFor="username" class="form-label">
               Username
             </label>
             <input
-              type="name"
-              class="form-control"
+              type="text"
+              class={`form-control ${errors.username ? "is-invalid" : ""}`}
               id="username"
               name="username"
               value={formData.username}
               onChange={handleChange}
-              required
             />
+            <div className="invalid-feedback">{errors.username}</div>
           </div>
 
           <div class="mb-3">
@@ -78,7 +93,7 @@ function Signup() {
             </label>
             <input
               type="email"
-              class="form-control"
+              class={`form-control ${errors.email ? "is-invalid" : ""}`}
               id="email"
               aria-describedby="emailHelp"
               name="email"
@@ -86,26 +101,30 @@ function Signup() {
               onChange={handleChange}
               required
             />
+            <div className="invalid-feedback">{errors.email}</div>
             <div id="emailHelp" class="form-text">
               We'll never share your email with anyone else.
             </div>
           </div>
-          <div class="mb-3">
-            <label for="password" class="form-label">
+          <div className="mb-3">
+            <label htmlFor="password" className="form-label">
               Password
             </label>
+
             <input
               type="password"
-              class="form-control"
+              className={`form-control ${errors.password ? "is-invalid" : ""}`}
               id="password"
               name="password"
               value={formData.password}
               onChange={handleChange}
               required
             />
+
+            <div className="invalid-feedback">{errors.password}</div>
           </div>
 
-          <button type="submit" class="btn btn-primary" onClick={handleSubmit}>
+          <button type="submit" class="btn btn-primary">
             {loading ? "Signing up..." : "Signup"}
           </button>
 

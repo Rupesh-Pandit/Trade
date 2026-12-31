@@ -4,6 +4,7 @@ import GeneralContext from "./GeneralContext";
 import "./BuyActionWindow.css";
 import Draggable from "react-draggable";
 import axios from "axios";
+import BuyValidation from "./validation/BuyValidation";
 
 const BuyActionWindow = ({ stock }) => {
   const nodeRef = useRef(null);
@@ -11,12 +12,37 @@ const BuyActionWindow = ({ stock }) => {
 
   const [stockQty, setStockQty] = useState(1);
   const [stockPrice, setStockPrice] = useState(0.0);
+  const [errors, setErrors] = useState({});
+  const [loading, setLoading] = useState(false);
 
   const handleCancelClick = () => {
     generalContext.closeBuyWindow();
   };
 
+  useEffect(() => {
+    const handleClickOutside = (e) => {
+      if (nodeRef.current && !nodeRef.current.contains(e.target)) {
+        generalContext.closeBuyWindow();
+      }
+    };
+
+    document.addEventListener("mousedown", handleClickOutside);
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [generalContext.closeBuyWindow]);
+
   const handleBuyClick = async () => {
+    const validationErrors = BuyValidation(stockQty, stockPrice);
+
+    setErrors(validationErrors);
+
+    if (Object.keys(validationErrors).length > 0) {
+      return;
+    }
+    setLoading(true);
+
     try {
       const response = await axios.post(
         "http://localhost:8080/buyOrder",
@@ -35,12 +61,19 @@ const BuyActionWindow = ({ stock }) => {
       generalContext.closeBuyWindow();
     } catch (err) {
       alert(err.response?.data?.message || "Something went wrong");
+    } finally {
+      setLoading(false);
     }
   };
 
   return (
     <Draggable nodeRef={nodeRef}>
       <div className="containerClass " id="buy-window" ref={nodeRef}>
+        <span
+          style={{ textAlign: "center", color: "blue", marginBottom: "1rem" }}
+        >
+          Stock-Name: {stock.name}
+        </span>
         <div className="">
           <div className="inputs">
             <fieldset className="fieldset">
@@ -49,9 +82,13 @@ const BuyActionWindow = ({ stock }) => {
                 type="number"
                 name="qty"
                 id="qty"
-                onChange={(e) => setStockQty(e.target.value)}
+                onChange={(e) => {
+                  setStockQty(e.target.value);
+                  setErrors((prev) => ({ ...prev, qty: "" }));
+                }}
                 value={stockQty}
               />
+              {errors.qty && <p className="error-message">{errors.qty}</p>}
             </fieldset>
 
             <fieldset className="fieldset">
@@ -60,9 +97,13 @@ const BuyActionWindow = ({ stock }) => {
                 type="number"
                 name="price"
                 step="0.05"
-                onChange={(e) => setStockPrice(e.target.value)}
+                onChange={(e) => {
+                  setStockPrice(e.target.value);
+                  setErrors((prev) => ({ ...prev, price: "" }));
+                }}
                 value={stockPrice}
               />
+              {errors.price && <p className="error-message">{errors.price}</p>}
             </fieldset>
           </div>
         </div>

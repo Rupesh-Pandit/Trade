@@ -69,7 +69,7 @@ useEffect(()=>{
               </td>
             <td>
               <Link to={`/edit/${order._id}`} >
-              <button >Edit</button>
+              <button className="edit-btn">Edit</button>
               </Link>
               </td>
           </tr>
