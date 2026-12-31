@@ -40,6 +40,17 @@
     color: rgb(255, 243, 243);;
 }
 
+.edit-btn{
+    padding: 0.5rem 0.8rem;
+    border: none;
+    background-color: rgb(75, 121, 206);
+    color: white;
+    border-radius: 0.5rem;
+    cursor: pointer;
+}
 .cancel-btn:hover{
     background-color: #d90707;
+}
+.edit-btn:hover{
+    background-color: rgb(5, 88, 242) ;
 }

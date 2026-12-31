@@ -1,23 +1,59 @@
 import React, { useState, useContext, useEffect } from "react";
 import { Tooltip, Grow } from "@mui/material";
-import { BarChartOutlined, KeyboardArrowDown, KeyboardArrowUp, MoreHoriz } from "@mui/icons-material";
+import {
+  BarChartOutlined,
+  KeyboardArrowDown,
+  KeyboardArrowUp,
+  MoreHoriz,
+} from "@mui/icons-material";
 
 import GeneralContext from "./GeneralContext.js";
 import axios from "axios";
+import { DoughnoutChart } from "./DoughnoutChart.js";
 
 const WatchList = () => {
   const [watchList, setWatchList] = useState([]);
 
-  useEffect(()=>{
-    axios.get("http://localhost:8080/watchList")
-    .then((res)=>{
-      setWatchList(res.data);
-      console.log(res.data);
-    })
-    .catch((err)=>{
-      console.log(err);
-    });
-  },[])
+  const labels = watchList.map((subArray) => subArray["name"]);
+
+  const data = {
+    labels,
+    datasets: [
+      {
+        label: "Price",
+        data: watchList.map((stock) => stock.price),
+        backgroundColor: [
+          "rgba(255, 99, 132, 0.2)",
+          "rgba(54, 162, 235, 0.2)",
+          "rgba(255, 206, 86, 0.2)",
+          "rgba(75, 192, 192, 0.2)",
+          "rgba(153, 102, 255, 0.2)",
+          "rgba(255, 159, 64, 0.2)",
+        ],
+        borderColor: [
+          "rgba(255, 99, 132, 1)",
+          "rgba(54, 162, 235, 1)",
+          "rgba(255, 206, 86, 1)",
+          "rgba(75, 192, 192, 1)",
+          "rgba(153, 102, 255, 1)",
+          "rgba(255, 159, 64, 1)",
+        ],
+        borderWidth: 1,
+      },
+    ],
+  };
+
+  useEffect(() => {
+    axios
+      .get("http://localhost:8080/watchList")
+      .then((res) => {
+        setWatchList(res.data);
+        
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  }, []);
 
   return (
     <div className="watchlist-container">
@@ -34,16 +70,17 @@ const WatchList = () => {
 
       <ul className="list">
         {watchList.map((stock, index) => (
-          <WatchListItem stock={stock} key={index} index={index}/>
+          <WatchListItem stock={stock} key={index} index={index} />
         ))}
       </ul>
+      <DoughnoutChart data={data} />
     </div>
   );
 };
 
 export default WatchList;
 
-const WatchListItem = ({ stock, index}) => {
+const WatchListItem = ({ stock, index }) => {
   const [showWatchlistActions, setShowWatchlistActions] = useState(false);
 
   const handleMouseEnter = (e) => {
@@ -75,60 +112,58 @@ const WatchListItem = ({ stock, index}) => {
   );
 };
 
-
-const WatchListActions = ({ stock , index}) => {
-  console.log("WatchList value")
+const WatchListActions = ({ stock, index }) => {
+  
   const generalContext = useContext(GeneralContext);
 
-  const handleBuyClick = ()=>{
-     generalContext.openBuyWindow(stock);
+  const handleBuyClick = () => {
+    generalContext.openBuyWindow(stock);
   };
 
-  const handleSellClick =()=>{
+  const handleSellClick = () => {
     generalContext.openSellWindow(stock);
-  }
-  
+  };
+
   return (
-
     <span className="actions " key={index}>
-      <Tooltip 
-        title="Buy (B)" 
-        placement="top" 
-        arrow 
-        TransitionComponent={Grow}>
-        <button className="buy" onClick={handleBuyClick}>Buy</button>
+      <Tooltip title="Buy (B)" placement="top" arrow TransitionComponent={Grow}>
+        <button className="buy" onClick={handleBuyClick}>
+          Buy
+        </button>
       </Tooltip>
 
-      <Tooltip 
-        title="Sell (S)" 
-        placement="top" 
-        arrow 
-        TransitionComponent={Grow}>
-        <button className="sell " onClick={handleSellClick}>Sell</button>
-      </Tooltip>
-      
-      <Tooltip 
-        title="Analytics (A)" 
-        placement="top" 
-        arrow 
-        TransitionComponent={Grow}>
-          <button className="action">
-            <BarChartOutlined className="icon"/>
-          </button>
+      <Tooltip
+        title="Sell (S)"
+        placement="top"
+        arrow
+        TransitionComponent={Grow}
+      >
+        <button className="sell " onClick={handleSellClick}>
+          Sell
+        </button>
       </Tooltip>
 
-      <Tooltip 
-        title="Analytics (A)" 
-        placement="top" 
-        arrow 
-        TransitionComponent={Grow}>
-          <button className="action">
-            <MoreHoriz className="icon"/>
-          </button>
+      <Tooltip
+        title="Analytics (A)"
+        placement="top"
+        arrow
+        TransitionComponent={Grow}
+      >
+        <button className="action">
+          <BarChartOutlined className="icon" />
+        </button>
       </Tooltip>
-      
-      
 
+      <Tooltip
+        title="Analytics (A)"
+        placement="top"
+        arrow
+        TransitionComponent={Grow}
+      >
+        <button className="action">
+          <MoreHoriz className="icon" />
+        </button>
+      </Tooltip>
     </span>
   );
 };
