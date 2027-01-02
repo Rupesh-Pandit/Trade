@@ -58,6 +58,7 @@ It was developed as a hands-on learning project to strengthen my understanding o
 - Axios
 - HTML5 and CSS3
 - React Context API
+- Bootstrap
 
 **Backend**
 - Node.js
