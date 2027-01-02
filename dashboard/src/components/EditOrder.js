@@ -9,6 +9,7 @@ import EditOrderValidation from "./validation/EditOrderValidation";
 function EditOrder() {
   const navigate = useNavigate();
   const { id } = useParams();
+
   const [order, setOrder] = useState({
     name: "",
     qty: "",
@@ -17,19 +18,28 @@ function EditOrder() {
   });
 
   const [errors, setErrors] = useState({});
-  
+
   useEffect(() => {
-    axios
-      .get(`http://localhost:8080/order/${id}`)
+   let response= axios
+      .get(`http://localhost:8080/order/${id}`, { withCredentials: true })
       .then((res) => {
         setOrder(res.data);
       })
       .catch((err) => {
-        console.log(err);
+        const message =
+          err.response?.data?.message ||
+          "Something went wrong while fetching the order";
+        navigate("/error", {
+          state: {
+            message,
+            redirectTo: "/orders",
+          },
+          replace: true,
+        });
       });
   }, [id]);
 
-  const handleSubmit = async(e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const errorValidation = EditOrderValidation(
       order.name,
@@ -37,20 +47,36 @@ function EditOrder() {
       order.price,
     );
 
-   setErrors(errorValidation);
-   
-   if (Object.keys(errorValidation).length > 0) {
+    setErrors(errorValidation);
+
+    if (Object.keys(errorValidation).length > 0) {
       return;
     }
-
+    const updatedOrder = {
+      name: order.name,
+      qty: Number(order.qty),
+      price: Number(order.price),
+      mode: order.mode,
+    };
 
     try {
-      await axios.put(`http://localhost:8080/order/${id}`, order);
-
+      await axios.put(`http://localhost:8080/order/${id}`, updatedOrder, {
+        withCredentials: true,
+      });
       alert("Order Updated");
       navigate("/orders");
     } catch (err) {
-      console.log(err);
+      const message =
+        err.response?.data?.message ||
+        "Something went wrong while updating the order";
+
+      navigate("/error", {
+        state: {
+          message,
+          redirectTo: "/orders",
+        },
+        replace: true,
+      });
     }
   };
   return (
@@ -70,7 +96,9 @@ function EditOrder() {
               onChange={(e) => setOrder({ ...order, name: e.target.value })}
               className={errors.stockName ? "input-error" : ""}
             />
-           {errors.stockName && <span className="error-message">{errors.stockName}</span>}
+            {errors.stockName && (
+              <span className="error-message">{errors.stockName}</span>
+            )}
 
             <label>Quantity</label>
             <input

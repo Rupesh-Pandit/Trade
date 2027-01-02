@@ -1,19 +1,32 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
 import { VerticalGraph } from "./VerticalGraph";
 
 const Holdings = () => {
+  const navigate = useNavigate();
   const [allHoldings, setAllHolding] = useState([]);
 
   useEffect(() => {
+   
     axios
       .get("http://localhost:8080/allHoldings", { withCredentials: true })
       .then((res) => {
         console.log(res.data);
         setAllHolding(res.data);
       })
+      
       .catch((err) => {
-        console.log(err);
+        const message =
+          err.response?.data?.message ||
+          "Something went wrong while fetching the order";
+        navigate("/error", {
+          state: {
+            message,
+            redirectTo: "/holdings",
+          },
+          replace: true,
+        });
       });
   }, []);
 

@@ -45,7 +45,9 @@ const WatchList = () => {
 
   useEffect(() => {
     axios
-      .get("http://localhost:8080/watchList")
+      .get("http://localhost:8080/watchList",
+        {withCredentials:true}
+      )
       .then((res) => {
         setWatchList(res.data);
         
