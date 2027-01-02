@@ -22,7 +22,7 @@ function App() {
                     setIsAuthenticated(true);
                 }
             }  catch(err){
-                window.location.replace(`{process.env.REACT_APP_FRONTEND_URL}/login`);
+                window.location.replace(`${process.env.REACT_APP_FRONTEND_URL}/login`);
             } finally{
                setLoading(false)
             }
