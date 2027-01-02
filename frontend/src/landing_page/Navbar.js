@@ -37,25 +37,25 @@ function Navbar() {
                 <Link
                   class="nav-link "
                   aria-current="page"
-                  to="http://localhost:3000/signup"
+                  to={`${process.env.FRONTEND_URL}/signup`}
                 >
                   SignUp
                 </Link>
               </li>
               <li class="nav-item">
-                <Link class="nav-link " to="http://localhost:3000/about">
+                <Link class="nav-link" to={`${process.env.FRONTEND_URL}/about`}>
                   About
                 </Link>
               </li>
               <li class="nav-item">
-                <Link class="nav-link " to="http://localhost:3000/product">
+                <Link class="nav-link " to={`${process.env.FRONTEND_URL}/product`}>
                   Products
                 </Link>
               </li>
               <li className="nav-item">
                 <Link
                   class="nav-link "
-                  to="http://localhost:3000/pricing"
+                  to={`${process.env.FRONTEND_URL}/pricing`}
                   role="button"
                 >
                   Pricing
@@ -64,7 +64,7 @@ function Navbar() {
               <li className="nav-item">
                 <Link
                   class="nav-link "
-                  to="http://localhost:3000/support"
+                  to={`${process.env.FRONTEND_URL}/support`}
                   role="button"
                 >
                   Support
@@ -72,7 +72,7 @@ function Navbar() {
               </li>
 
               <li className="nav-item ">
-                <Link className="nav-link" to="http://localhost:3000/login">
+                <Link className="nav-link" to={`${process.env.FRONTEND_URL}/login`}>
                   <FaBars size={20} />
                 </Link>
               </li>
