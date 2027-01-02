@@ -10,7 +10,7 @@ function Navbar() {
       style={{ backgroundColor: "white" }}
     >
       <div class="container">
-        <Link className="navbar-brand   " to={`${process.env.FRONTEND_URL}`}>
+        <Link className="navbar-brand" to="/">
           <img
             src="media/images/logo.svg"
             alt="Logo"
@@ -34,45 +34,33 @@ function Navbar() {
           <form action="" className="container " role="search">
             <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
               <li class="nav-item">
-                <Link
-                  class="nav-link "
-                  aria-current="page"
-                  to={`${process.env.FRONTEND_URL}/signup`}
-                >
+                <Link class="nav-link " aria-current="page" to="/signup">
                   SignUp
                 </Link>
               </li>
               <li class="nav-item">
-                <Link class="nav-link" to={`${process.env.FRONTEND_URL}/about`}>
+                <Link class="nav-link " to="/about">
                   About
                 </Link>
               </li>
               <li class="nav-item">
-                <Link class="nav-link " to={`${process.env.FRONTEND_URL}/product`}>
+                <Link class="nav-link " to="/product">
                   Products
                 </Link>
               </li>
               <li className="nav-item">
-                <Link
-                  class="nav-link "
-                  to={`${process.env.FRONTEND_URL}/pricing`}
-                  role="button"
-                >
+                <Link class="nav-link " to="/pricing" role="button">
                   Pricing
                 </Link>
               </li>
               <li className="nav-item">
-                <Link
-                  class="nav-link "
-                  to={`${process.env.FRONTEND_URL}/support`}
-                  role="button"
-                >
+                <Link class="nav-link " to="/support" role="button">
                   Support
                 </Link>
               </li>
 
               <li className="nav-item ">
-                <Link className="nav-link" to={`${process.env.FRONTEND_URL}/login`}>
+                <Link className="nav-link" to="/login">
                   <FaBars size={20} />
                 </Link>
               </li>
