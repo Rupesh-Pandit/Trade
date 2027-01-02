@@ -1,5 +1,14 @@
-Backend/.env
+# Environment variables
+.env
+.env.*
+!.env.example
 
-Backend/node_modules/
-dashboard/node_modules/
-fontend/node_modules/
+# Dependencies
+node_modules/
+
+# Logs
+*.log
+
+# Build files
+dist/
+build/
