@@ -29,7 +29,7 @@ const errorMiddleware = require("./Middleware/errorMiddleware.js");
 const app = express();
 app.use(
   cors({
-    origin: ["http://localhost:3000", "http://localhost:3001"],
+    origin: [process.env.FRONTEND_URL, process.env.DASHBOARD_URL],
     credentials: true,
   }),
 );
@@ -39,6 +39,7 @@ app.use(cookieParser());
 
 const PORT = process.env.PORT || 8080;
 const MONGO_URL = process.env.MONGO_URL;
+
 
 //for signUp
 app.use("/api/auth", AuthRoute);
