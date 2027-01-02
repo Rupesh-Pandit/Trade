@@ -1,16 +1,28 @@
 import React,{useState, useEffect} from "react";
 import axios from "axios";
+import { useNavigate } from "react-router-dom";
 
 const Positions = () => {
+  const navigate = useNavigate();
   const [allPositions, setAllPosition] = useState([]);
 
   useEffect(()=>{
-   axios.get("http://localhost:8080/allPositions")
+   axios.get("http://localhost:8080/allPositions",
+    {withCredentials:true}
+   )
        .then((req)=>{
         setAllPosition(req.data);
        })
        .catch((err)=>{
-        console.log(err);
+        const message = err.response?.data?.message || "something went wrong";
+
+        navigate("/positions", {
+          state: {
+            message,
+            redirectTo: "/orders",
+          },
+          replace: true,
+        })
        });
   }, [])
   return (

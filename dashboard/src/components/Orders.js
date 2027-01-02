@@ -1,11 +1,12 @@
 import React from "react";
 import { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
 import "./Order.css";
 
 
 const Orders = () => {
+  const navigate = useNavigate();
   const [allOrderPlaced, setAllOrderPlaced] = useState([]);
 
   const cancelOrder=async(id)=>{
@@ -13,7 +14,15 @@ const Orders = () => {
       await axios.delete(`http://localhost:8080/orders/${id}`, {withCredentials:true});
       setAllOrderPlaced(allOrderPlaced.filter((order)=> order._id !== id));
     } catch(err){
-      console.log((err));
+      const message = err.response?.data?.message || "Order cound't delete";
+
+      navigate("/error", {
+        state:
+        {message,
+         redirectTo: "/orders",
+        }, 
+        replace: true,
+      })
     }
 
   }
@@ -25,9 +34,17 @@ useEffect(()=>{
       setAllOrderPlaced(res.data);
   })
   .catch((err)=>{
-    console.log(err);
+    const message = err.response?.data?.message || "Something went wrong";
+
+    navigate("/error", {
+      state:{
+        message,
+          redirectTo: "/orders",
+      }, 
+      replace: true,
+    })
   });
-},[]);
+},[navigate]);
 
 
 
