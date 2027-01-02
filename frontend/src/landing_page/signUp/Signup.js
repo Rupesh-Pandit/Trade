@@ -40,7 +40,7 @@ function Signup() {
 
     try {
       const response = await axios.post(
-        "http://localhost:8080/api/auth/signup",
+        `${process.env.REACT_APP_API_URL}/api/auth/signup`,
         formData,
         {
           withCredentials: true,
@@ -57,7 +57,7 @@ function Signup() {
           email: "",
           password: "",
         });
-        window.location.href = "http://localhost:3001";
+        window.location.href = `${process.env.REACT_APP_DASHBOARD_URL}`;
       }
     } catch (err) {
       console.log(err);
