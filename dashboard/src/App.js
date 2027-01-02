@@ -12,7 +12,7 @@ function App() {
         const verifyUser = async()=>{
             try{
                 const response = await axios.get(
-                  "http://localhost:8080/api/auth/verify",
+                  `${process.env.REACT_APP_API_URL}/api/auth/verify`,
                   {
                       withCredentials:true,
                   }
@@ -22,7 +22,7 @@ function App() {
                     setIsAuthenticated(true);
                 }
             }  catch(err){
-                window.location.replace("http://localhost:3000/login");
+                window.location.replace(`{process.env.REACT_APP_FRONTEND_URL}/login`);
             } finally{
                setLoading(false)
             }
