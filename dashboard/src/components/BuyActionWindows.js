@@ -45,7 +45,7 @@ const BuyActionWindow = ({ stock }) => {
 
     try {
       const response = await axios.post(
-        "http://localhost:8080/buyOrder",
+        `${process.env.REACT_APP_API_URL}/buyOrder`,
         {
           name: stock.name,
           qty: stockQty,

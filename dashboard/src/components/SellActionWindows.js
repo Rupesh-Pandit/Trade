@@ -43,7 +43,7 @@ const SellActionWindows = ({ stock }) => {
 
     try{
     const response = await axios.post(
-      "http://localhost:8080/sellOrder",
+      `${process.env.REACT_APP_API_URL}/sellOrder`,
       {
         name: stock.name,
         qty: stockQty,

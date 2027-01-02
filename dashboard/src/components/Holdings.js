@@ -10,7 +10,7 @@ const Holdings = () => {
   useEffect(() => {
    
     axios
-      .get("http://localhost:8080/allHoldings", { withCredentials: true })
+      .get(`${process.env.REACT_APP_API_URL}/allHoldings`, { withCredentials: true })
       .then((res) => {
         console.log(res.data);
         setAllHolding(res.data);

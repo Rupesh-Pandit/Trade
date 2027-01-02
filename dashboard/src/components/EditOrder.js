@@ -21,7 +21,7 @@ function EditOrder() {
 
   useEffect(() => {
    let response= axios
-      .get(`http://localhost:8080/order/${id}`, { withCredentials: true })
+      .get(`${process.env.REACT_APP_API_URL}/order/${id}`, { withCredentials: true })
       .then((res) => {
         setOrder(res.data);
       })
@@ -60,7 +60,7 @@ function EditOrder() {
     };
 
     try {
-      await axios.put(`http://localhost:8080/order/${id}`, updatedOrder, {
+      await axios.put(`${process.env.REACT_APP_API_URL}/order/${id}`, updatedOrder, {
         withCredentials: true,
       });
       alert("Order Updated");

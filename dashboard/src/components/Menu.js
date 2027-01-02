@@ -15,11 +15,13 @@ const Menu = () => {
   const handlLogOUt = async() => {
     try{
       await axios.post(
-        "http://localhost:8080/api/auth/logout",
+        `${process.env.REACT_APP_API_URL}/api/auth/logout`,
         {},
         {withCredentials:true},
       );
-      window.location.replace("http://localhost:3000/login");
+      window.location.replace(
+  `${process.env.REACT_APP_FRONTEND_URL}/login`
+);
     } catch(err){
       console.log("logout faild", err);
     }

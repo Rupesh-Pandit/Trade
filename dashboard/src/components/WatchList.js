@@ -45,7 +45,7 @@ const WatchList = () => {
 
   useEffect(() => {
     axios
-      .get("http://localhost:8080/watchList",
+      .get(`${process.env.REACT_APP_API_URL}/watchList`,
         {withCredentials:true}
       )
       .then((res) => {
