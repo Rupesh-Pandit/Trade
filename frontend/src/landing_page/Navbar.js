@@ -10,7 +10,7 @@ function Navbar() {
       style={{ backgroundColor: "white" }}
     >
       <div class="container">
-        <Link className="navbar-brand   " to="/">
+        <Link className="navbar-brand   " to={`${process.env.FRONTEND_URL}`}>
           <img
             src="media/images/logo.svg"
             alt="Logo"
